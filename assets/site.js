@@ -1349,8 +1349,10 @@ document.addEventListener('click',event=>{
     if(walker.dataset.mediaReady)return;
     walker.dataset.mediaReady='true';
     idle.src=idle.dataset.src;
-    if(compact.matches)walkImage.src=walkImage.dataset.rightSrc;
-    else Object.values(videos).forEach(video=>{video.innerHTML=`<source src="${video.dataset.src}" type="video/webm">`;video.preload='metadata';video.load();});
+    // Use the pre-composited alpha animation at every viewport width. Safari
+    // can otherwise select the desktop WebM path on unfolded phones, where
+    // WebM alpha is not rendered reliably and leaves a visible background.
+    walkImage.src=walkImage.dataset.rightSrc;
   };
   // Fetch the lower walker alongside the first banner film. It remains hidden
   // until the opening completes, so its visual behaviour does not change.
@@ -1422,7 +1424,9 @@ document.addEventListener('click',event=>{
     warmWalkerMedia();
     if(direction!==nextDirection){
       direction=nextDirection;walker.classList.toggle('is-left',nextDirection==='left');walker.classList.toggle('is-right',nextDirection==='right');walker.classList.add('is-walking');idle.hidden=true;
-      const useAlphaWalker=compact.matches;
+      // The alpha WebP is the one consistently transparent asset across
+      // iPhone, unfolded dual-screen devices, and desktop browsers.
+      const useAlphaWalker=true;
       walker.classList.toggle('is-alpha-walker',useAlphaWalker);
       if(useAlphaWalker){
         walkImage.src=walkImage.dataset[nextDirection==='left'?'leftSrc':'rightSrc'];

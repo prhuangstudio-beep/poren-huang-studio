@@ -4471,6 +4471,19 @@ body.home::before,body.home::after{display:none!important;content:none!important
   body.home #press .press-side-image img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
 }
 
+/* Unfolded dual-screen phones sit in the desktop breakpoint but do not have
+   desktop-width reading columns. Keep the home Press image and editorial
+   column in a deliberate 1.25:1 relationship rather than letting the image
+   consume most of the card. */
+@media(min-width:48rem) and (max-width:75rem){
+  body.home #press .press-layout{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;
+  }
+  body.home #press .press-side-image{
+    min-height:clamp(26rem,58vw,34rem)!important;
+  }
+}
+
 /* Final mobile alignment pass: reset inherited scaled/grid offsets so every
    content card starts and ends at the same 3vw screen inset. */
 @media(max-width:47.9375rem){
